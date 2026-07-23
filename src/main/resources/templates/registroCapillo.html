@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${trabajador.id == null ? 'Registro de Trabajador' : 'Actualización de Trabajador'}"></title>
+</head>
+<body>
+
+<h1 th:text="${trabajador.id == null ? 'Formulario de registro de trabajador' : 'Formulario de actualización de trabajador'}"></h1>
+
+<form th:action="@{/trabajador/guardar}" th:object="${trabajador}" method="post">
+
+    <!-- Identificador oculto -->
+    <input type="hidden" th:field="*{id}">
+
+    <p th:text="'Nombres:'"></p>
+    <input type="text" th:field="*{nombres}" required th:attr="placeholder='Ingrese nombres'"><br>
+
+    <p th:text="'Apellidos:'"></p>
+    <input type="text" th:field="*{apellidos}" required th:attr="placeholder='Ingrese apellidos'"><br>
+
+    <p th:text="'Cargo:'"></p>
+    <input type="text" th:field="*{cargo}" required th:attr="placeholder='Ingrese cargo'"><br>
+
+    <p th:text="'Salario:'"></p>
+    <input type="number" step="0.01" th:field="*{salario}" required th:attr="placeholder='0.00'"><br>
+
+    <p th:text="'Estado:'"></p>
+    <select th:field="*{estado}" required>
+        <option value="" disabled th:selected="${trabajador.estado == null}" th:text="'Seleccione estado'"></option>
+        <option value="Activo" th:text="'Activo'"></option>
+        <option value="Inactivo" th:text="'Inactivo'"></option>
+    </select><br><br>
+
+    <button type="submit" th:text="'Guardar'"></button>
+    <a th:href="@{/trabajador}" th:text="'Cancelar'"></a>
+</form>
+
+</body>
+</html>
